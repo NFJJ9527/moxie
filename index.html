@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>一年级默写纸</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --green:#244034; --green2:#2f6b52; --mint:#e9f3ee; --line:#cfe2d8;
+  --red:#c0392b; --yellow:#ffd640; --ink:#1f2a25; --gray:#7d8a84;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;color:var(--ink);background:#dfe7e2;display:flex}
+/* ---------- 左侧面板 ---------- */
+#panel{width:340px;flex:none;height:100vh;overflow:auto;background:var(--green);color:#fff;padding:22px 20px 30px}
+#panel h1{margin:0 0 4px;font-size:26px;letter-spacing:1px}
+#panel .sub{margin:0 0 18px;font-size:14px;color:#bcd3c7}
+.card{background:rgba(255,255,255,.08);border-radius:14px;padding:14px 14px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:15px;color:var(--yellow);font-weight:700}
+select,button{font-family:inherit}
+select{width:100%;font-size:16px;padding:9px 10px;border-radius:10px;border:0;background:#fff;color:var(--ink)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{border:0;border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;background:rgba(255,255,255,.14);color:#fff}
+.chip.on{background:var(--yellow);color:var(--green);font-weight:700}
+.units{max-height:none}
+.unit{margin-bottom:8px}
+.unit>label{font-weight:700;font-size:14px;color:#fff;display:flex;gap:6px;align-items:center;cursor:pointer}
+.lessons{margin:4px 0 0 22px}
+.lessons label{display:flex;gap:6px;align-items:center;font-size:13px;color:#d6e6dd;padding:2px 0;cursor:pointer}
+.lessons small{color:#8fb3a2}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--yellow)}
+#count{font-size:14px;color:#bcd3c7;margin-top:8px}
+#go{width:100%;border:0;border-radius:14px;background:var(--yellow);color:var(--green);font-size:22px;font-weight:800;padding:14px 0;cursor:pointer;margin-top:4px;box-shadow:0 4px 0 #c9a52a}
+#go:active{transform:translateY(2px);box-shadow:0 2px 0 #c9a52a}
+#print{width:100%;border:2px solid #fff;border-radius:14px;background:transparent;color:#fff;font-size:18px;font-weight:700;padding:11px 0;cursor:pointer;margin-top:10px}
+.foot{font-size:12px;color:#8fb3a2;margin-top:16px;line-height:1.6}
+/* ---------- 右侧预览 ---------- */
+#view{flex:1;height:100vh;overflow:auto;padding:26px 0 60px}
+#empty{color:var(--gray);text-align:center;margin-top:30vh;font-size:18px}
+.page{width:210mm;height:297mm;margin:0 auto 24px;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:14mm 15mm 12mm;position:relative;overflow:hidden}
+.page.flash{animation:flash .5s ease}
+@keyframes flash{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ph{text-align:center;border-bottom:2px solid var(--green2);padding-bottom:3mm;margin-bottom:4mm}
+.ph .t{font-size:22pt;font-weight:800;color:var(--green);letter-spacing:1px}
+.ph .t .ans{color:var(--red)}
+.ph .s{font-size:10.5pt;color:#55635c;margin-top:1.5mm}
+.fields{display:flex;justify-content:space-between;font-size:11pt;color:#333;margin:0 0 5mm}
+.fields span{flex:1}
+.fields i{display:inline-block;width:24mm;border-bottom:1px solid #555;margin-left:1mm}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);row-gap:3.2mm}
+.it{display:flex;flex-direction:column;align-items:center;height:29mm}
+.py{font-family:"Segoe UI","Arial","Noto Sans",sans-serif;font-size:14pt;height:7.5mm;line-height:7.5mm;color:#222;white-space:nowrap}
+.box{width:17mm;height:17mm;border:1.2pt solid #3a6b55;position:relative;background:
+ linear-gradient(to right,transparent calc(50% - .4pt),transparent calc(50% + .4pt)),#fff}
+.box:before,.box:after{content:"";position:absolute;border:0 dashed #9cc7b3}
+.box:before{left:50%;top:0;bottom:0;border-left-width:.8pt}
+.box:after{top:50%;left:0;right:0;border-top-width:.8pt}
+.box b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"KaiTi","STKaiti","Kaiti SC","AR PL UKai CN",serif;font-weight:normal;font-size:38pt;color:var(--red);z-index:1}
+.hint{font-size:9.5pt;color:#6b7a73;height:5mm;line-height:5mm;margin-top:.8mm;white-space:nowrap}
+.pf{position:absolute;left:0;right:0;bottom:7mm;text-align:center;font-size:9pt;color:#9aa6a0}
+@page{size:A4;margin:0}
+@media print{
+  body{display:block;background:#fff}
+  #panel,#empty{display:none}
+  #view{height:auto;overflow:visible;padding:0}
+  .page{margin:0;box-shadow:none;page-break-after:always;break-after:page}
+  .page:last-child{page-break-after:auto;break-after:auto}
+}
+</style>
+</head>
+<body>
+<div id="panel">
+  <h1>一年级默写纸</h1>
+  <p class="sub">统编版 · 一年级上册 · 会写的字 100 个</p>
+
+  <div class="card">
+    <h2>① 学到哪一课了？</h2>
+    <select id="upto"></select>
+    <div id="count"></div>
+  </div>
+
+  <div class="card">
+    <h2>② 也可以自己勾</h2>
+    <div class="row" style="margin-bottom:10px">
+      <button class="chip" id="all">全选</button>
+      <button class="chip" id="none">清空</button>
+    </div>
+    <div class="units" id="units"></div>
+  </div>
+
+  <div class="card">
+    <h2>③ 一张出几个字</h2>
+    <div class="row" id="nums"></div>
+    <h2 style="margin-top:14px">④ 顺序</h2>
+    <div class="row" id="orders"></div>
+  </div>
+
+  <button id="go">出一张</button>
+  <button id="print">打印（含答案页）</button>
+  <div class="foot">每点一次“出一张”，顺序都会重新打乱。<br>答案页在练习页后面，打印时可以只选前几页。<br>本工具免费，不联网，数据按课本写字表整理。</div>
+</div>
+
+<div id="view"><div id="empty">在左边选好范围，点“出一张”</div></div>
+
+<script>
+const DATA=[{"unit": "第一单元", "lesson": "识字2", "title": "金木水火土", "chars": [["一", "yī"], ["二", "èr"], ["三", "sān"], ["上", "shàng"]]}, {"unit": "第一单元", "lesson": "识字3", "title": "口耳目手足", "chars": [["口", "kǒu"], ["耳", "ěr"], ["目", "mù"], ["手", "shǒu"]]}, {"unit": "第一单元", "lesson": "识字4", "title": "日月山川", "chars": [["日", "rì"], ["火", "huǒ"], ["田", "tián"], ["禾", "hé"]]}, {"unit": "第一单元", "lesson": "语文园地一", "title": "", "chars": [["六", "liù"], ["七", "qī"], ["八", "bā"], ["十", "shí"]]}, {"unit": "第二单元", "lesson": "语文园地二", "title": "", "chars": [["九", "jiǔ"], ["王", "wáng"]]}, {"unit": "第三单元", "lesson": "语文园地三", "title": "", "chars": [["午", "wǔ"], ["下", "xià"]]}, {"unit": "第四单元", "lesson": "语文园地四", "title": "", "chars": [["去", "qù"], ["年", "nián"]]}, {"unit": "第五单元", "lesson": "阅读1", "title": "秋天", "chars": [["了", "le"], ["子", "zǐ"], ["大", "dà"], ["人", "rén"]]}, {"unit": "第五单元", "lesson": "阅读2", "title": "江南", "chars": [["可", "kě"], ["叶", "yè"], ["东", "dōng"], ["西", "xī"]]}, {"unit": "第五单元", "lesson": "阅读3", "title": "雪地里的小画家", "chars": [["竹", "zhú"], ["马", "mǎ"], ["牙", "yá"], ["用", "yòng"], ["几", "jǐ"]]}, {"unit": "第五单元", "lesson": "阅读4", "title": "四季", "chars": [["四", "sì"], ["小", "xiǎo"], ["鸟", "niǎo"], ["是", "shì"], ["天", "tiān"]]}, {"unit": "第五单元", "lesson": "语文园地五", "title": "", "chars": [["女", "nǚ"], ["开", "kāi"], ["关", "guān"], ["先", "xiān"]]}, {"unit": "第六单元", "lesson": "识字5", "title": "对韵歌", "chars": [["云", "yún"], ["雨", "yǔ"], ["虫", "chóng"], ["山", "shān"], ["水", "shuǐ"]]}, {"unit": "第六单元", "lesson": "识字6", "title": "日月明", "chars": [["力", "lì"], ["男", "nán"], ["土", "tǔ"], ["木", "mù"], ["心", "xīn"]]}, {"unit": "第六单元", "lesson": "识字7", "title": "小书包", "chars": [["尺", "chǐ"], ["本", "běn"], ["刀", "dāo"], ["不", "bù"], ["少", "shǎo"]]}, {"unit": "第六单元", "lesson": "识字8", "title": "升国旗", "chars": [["中", "zhōng"], ["五", "wǔ"], ["风", "fēng"], ["立", "lì"], ["正", "zhèng"]]}, {"unit": "第六单元", "lesson": "语文园地六", "title": "", "chars": [["工", "gōng"], ["厂", "chǎng"], ["门", "mén"], ["卫", "wèi"]]}, {"unit": "第七单元", "lesson": "阅读5", "title": "小小的船", "chars": [["月", "yuè"], ["儿", "ér"], ["头", "tóu"], ["里", "lǐ"], ["见", "jiàn"]]}, {"unit": "第七单元", "lesson": "阅读6", "title": "影子", "chars": [["在", "zài"], ["我", "wǒ"], ["左", "zuǒ"], ["右", "yòu"]]}, {"unit": "第七单元", "lesson": "阅读7", "title": "两件宝", "chars": [["和", "hé"], ["也", "yě"], ["又", "yòu"], ["才", "cái"]]}, {"unit": "第七单元", "lesson": "语文园地七", "title": "", "chars": [["爸", "bà"], ["妈", "mā"]]}, {"unit": "第八单元", "lesson": "阅读8", "title": "比尾巴", "chars": [["比", "bǐ"], ["巴", "bā"], ["长", "cháng"], ["公", "gōng"]]}, {"unit": "第八单元", "lesson": "阅读9", "title": "乌鸦喝水", "chars": [["只", "zhī"], ["个", "gè"], ["多", "duō"], ["石", "shí"], ["出", "chū"]]}, {"unit": "第八单元", "lesson": "阅读10", "title": "雨点儿", "chars": [["来", "lái"], ["半", "bàn"], ["你", "nǐ"], ["有", "yǒu"]]}, {"unit": "第八单元", "lesson": "语文园地八", "title": "", "chars": [["牛", "niú"], ["羊", "yáng"], ["果", "guǒ"], ["白", "bái"]]}];
+const HINTS={"目": "口耳＿手足", "木": "金＿水火土", "禾": "＿苗", "和": "我＿你", "八": "＿月", "巴": "尾＿", "十": "二＿", "石": "＿头", "午": "上＿", "五": "＿星红旗", "力": "＿气", "立": "＿正", "工": "＿人", "公": "＿鸡", "右": "左＿", "又": "＿来了"};
+const PER_PAGE=42;
+const $=s=>document.querySelector(s);
+const state={sel:new Set(),num:0,shuffle:true};
+const key=(l)=>l.unit+'|'+l.lesson;
+const lname=(l)=>l.title?`${l.lesson} ${l.title}`:l.lesson;
+
+function save(){try{localStorage.setItem('moxie_s1',JSON.stringify({sel:[...state.sel],num:state.num,shuffle:state.shuffle}))}catch(e){}}
+function load(){try{const o=JSON.parse(localStorage.getItem('moxie_s1')||'null');if(o){state.sel=new Set(o.sel);state.num=o.num;state.shuffle=o.shuffle}}catch(e){}}
+
+function buildUI(){
+  // 学到哪一课
+  const up=$('#upto');
+  up.innerHTML='<option value="">— 请选择 —</option>'+DATA.map((l,i)=>`<option value="${i}">${l.unit} · ${lname(l)}</option>`).join('');
+  up.onchange=()=>{if(up.value==='')return;const n=+up.value;state.sel=new Set(DATA.slice(0,n+1).map(key));refresh()};
+  // 单元/课
+  const units=[...new Set(DATA.map(l=>l.unit))];
+  $('#units').innerHTML=units.map(u=>{
+    const ls=DATA.filter(l=>l.unit===u);
+    return `<div class="unit"><label><input type="checkbox" data-u="${u}">${u}</label><div class="lessons">`+
+      ls.map(l=>`<label><input type="checkbox" data-k="${key(l)}">${lname(l)} <small>${l.chars.map(c=>c[0]).join('')}</small></label>`).join('')+`</div></div>`}).join('');
+  $('#units').onchange=e=>{
+    const t=e.target;
+    if(t.dataset.u){DATA.filter(l=>l.unit===t.dataset.u).forEach(l=>t.checked?state.sel.add(key(l)):state.sel.delete(key(l)))}
+    if(t.dataset.k){t.checked?state.sel.add(t.dataset.k):state.sel.delete(t.dataset.k)}
+    $('#upto').value='';refresh();
+  };
+  $('#all').onclick=()=>{state.sel=new Set(DATA.map(key));$('#upto').value='';refresh()};
+  $('#none').onclick=()=>{state.sel.clear();$('#upto').value='';refresh()};
+  // 字数
+  const nums=[[0,'全部'],[12,'12'],[24,'24'],[36,"36"]];
+  $('#nums').innerHTML=nums.map(([v,t])=>`<button class="chip" data-n="${v}">${t}</button>`).join('');
+  $('#nums').onclick=e=>{if(e.target.dataset.n!==undefined){state.num=+e.target.dataset.n;refresh()}};
+  $('#orders').innerHTML=`<button class="chip" data-s="1">打乱</button><button class="chip" data-s="0">按课本顺序</button>`;
+  $('#orders').onclick=e=>{if(e.target.dataset.s!==undefined){state.shuffle=e.target.dataset.s==='1';refresh()}};
+  $('#go').onclick=generate;
+  $('#print').onclick=()=>{if(!document.querySelector('.page'))generate();window.print()};
+}
+
+function selectedChars(){
+  const out=[];DATA.forEach(l=>{if(state.sel.has(key(l)))l.chars.forEach(c=>out.push({c:c[0],p:c[1],l,i:out.length}))});return out;
+}
+function refresh(){
+  document.querySelectorAll('[data-k]').forEach(b=>b.checked=state.sel.has(b.dataset.k));
+  document.querySelectorAll('[data-u]').forEach(b=>{const ls=DATA.filter(l=>l.unit===b.dataset.u);const n=ls.filter(l=>state.sel.has(key(l))).length;b.checked=n===ls.length;b.indeterminate=n>0&&n<ls.length});
+  document.querySelectorAll('[data-n]').forEach(b=>b.classList.toggle('on',+b.dataset.n===state.num));
+  document.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',(b.dataset.s==='1')===state.shuffle));
+  const n=selectedChars().length;
+  $('#count').textContent=n?`已选 ${n} 个字`:'还没有选';
+  save();
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function rangeText(items){
+  const ls=DATA.filter(l=>state.sel.has(key(l)));
+  if(!ls.length)return'';
+  const a=ls[0],b=ls[ls.length-1];
+  const contiguous=DATA.indexOf(b)-DATA.indexOf(a)+1===ls.length;
+  if(ls.length===DATA.length)return'全册';
+  if(contiguous)return a===b?`${a.unit} ${lname(a)}`:`${a.unit} ${lname(a)} ～ ${b.unit} ${lname(b)}`;
+  return `${[...new Set(ls.map(l=>l.unit))].join('、')}（部分课）`;
+}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function pageHTML(items,ans,pi,pn,range,total){
+  const title=ans?'生字默写 · <span class="ans">参考答案</span>':'生字默写';
+  const cells=items.map(x=>`<div class="it"><div class="py">${x.p}</div><div class="box">${ans?`<b>${x.c}</b>`:''}</div><div class="hint">${HINTS[x.c]?esc(HINTS[x.c]):''}</div></div>`).join('');
+  return `<div class="page flash"><div class="ph"><div class="t">一年级语文上册 · ${title}</div><div class="s">范围：${range}　·　共 ${total} 个字　·　${state.shuffle?'顺序已打乱':'按课本顺序'}</div></div>`+
+   (ans?'<div class="fields" style="visibility:hidden"><span>.</span></div>':`<div class="fields"><span>姓名<i></i></span><span>日期<i></i></span><span>用时<i></i></span><span>错字<i style="width:14mm"></i>个</span></div>`)+
+   `<div class="grid">${cells}</div><div class="pf">${ans?'答案':'练习'} 第 ${pi} 页 / 共 ${pn} 页　·　看拼音写汉字，有提示的照提示写</div></div>`;
+}
+function generate(){
+  let items=selectedChars();
+  if(!items.length){$('#view').innerHTML='<div id="empty">先在左边选范围</div>';return}
+  if(state.shuffle)shuffle(items);
+  if(state.num&&items.length>state.num){items=state.shuffle?items.slice(0,state.num):shuffle(items.slice()).slice(0,state.num).sort((x,y)=>x.i-y.i)}
+  const range=rangeText(items),pages=[];
+  for(let i=0;i<items.length;i+=PER_PAGE)pages.push(items.slice(i,i+PER_PAGE));
+  const pn=pages.length;
+  $('#view').innerHTML=pages.map((p,i)=>pageHTML(p,false,i+1,pn,range,items.length)).join('')+pages.map((p,i)=>pageHTML(p,true,i+1,pn,range,items.length)).join('');
+  $('#view').scrollTop=0;
+}
+load();buildUI();refresh();
+</script>
+</body>
+</html>
